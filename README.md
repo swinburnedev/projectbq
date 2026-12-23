@@ -102,6 +102,14 @@ You need AWS credentials that can manage ACM, IAM, S3 and CloudFront, and access
 
 The deploy role trusts this repository by name and ID, on `main` only. If the repository is renamed or moved, update `GitHubSubject`.
 
+## Analytics
+
+Google Analytics loads only after a visitor accepts the cookie question, and each visitor can change their mind at `/privacy`. The code is in `src/components/analytics.tsx`.
+
+Set the GitHub Actions variable `GA_MEASUREMENT_ID` to the property's measurement ID (`G-…`) to turn it on. Without it, there is no analytics and no question. To try it locally, run `NEXT_PUBLIC_GA_ID=G-TEST npm run dev`.
+
+The privacy page says that Google signals are off and that event data is kept for two months, so keep the property set that way.
+
 ## Launch
 
 1. Remove `robots` from `src/app/layout.tsx`, which keeps the site out of search engines.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Analytics } from "@/components/analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,10 +34,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 Andy Swinburne
               </a>
               . Not connected with or endorsed by the Boston Athletic Association or the
-              Boston Marathon.
+              Boston Marathon.{" "}
+              <Link href="/privacy" className="underline">
+                Privacy and cookies
+              </Link>
             </p>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
