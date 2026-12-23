@@ -6,6 +6,7 @@ const links = [
   ["Six stars", "/#stars"],
   ["Races", "/#races"],
   ["Training log", "/#log"],
+  ["How it's built", "/how-its-built"],
 ];
 
 export function SiteNav() {

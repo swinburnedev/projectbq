@@ -1,6 +1,6 @@
 # Project BQ
 
-A static site that follows one runner's attempt to qualify for the Boston Marathon and finish the six original marathon majors.
+A static site that follows Andy Swinburne's attempt to qualify for the Boston Marathon and finish the six original marathon majors.
 
 Next.js (static export), TypeScript, Tailwind CSS and shadcn/ui components. There is no server and no database.
 
