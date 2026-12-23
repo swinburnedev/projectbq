@@ -44,7 +44,7 @@ The site will live at https://project-bq.swinburne.dev. It is a private S3 bucke
 
 ### First-time setup
 
-You need AWS credentials that can manage ACM, IAM, S3 and CloudFront, and access to the `swinburne.dev` DNS records at Gandi. Run the commands in one shell session.
+You need AWS credentials that can manage ACM, IAM, S3 and CloudFront, and access to the `swinburne.dev` DNS records at Gandi. Run the commands in one shell session. Without the AWS CLI on your machine, use CloudShell in the AWS console and upload `infra/site.yaml` to a folder called `infra`.
 
 1. Request the certificate. CloudFront only accepts certificates from `us-east-1`; everything else is in `eu-west-2`.
 
@@ -73,10 +73,15 @@ You need AWS credentials that can manage ACM, IAM, S3 and CloudFront, and access
    aws acm wait certificate-validated --region us-east-1 --certificate-arn "$CERTIFICATE_ARN"
    ```
 
-4. Create the stack. Choose a preview password of 12 to 64 letters, digits, hyphens or underscores; `read` takes it without showing it.
+4. Choose a preview password of 12 to 64 letters, digits, hyphens or underscores, with no spaces. Run this line on its own, then type the password.
 
    ```bash
-   read -rs PREVIEW_PASSWORD
+   read -rsp "Preview password: " PREVIEW_PASSWORD
+   ```
+
+   Then create the stack.
+
+   ```bash
    aws cloudformation deploy --region eu-west-2 --stack-name projectbq \
      --template-file infra/site.yaml --capabilities CAPABILITY_IAM \
      --parameter-overrides CertificateArn="$CERTIFICATE_ARN" PreviewPassword="$PREVIEW_PASSWORD"
@@ -97,7 +102,7 @@ You need AWS credentials that can manage ACM, IAM, S3 and CloudFront, and access
    | --- | --- | --- |
    | CNAME | `project-bq` | `DistributionDomain` from the outputs, with a final dot |
 
-7. In the GitHub repository, under Settings > Secrets and variables > Actions > Variables, set `AWS_DEPLOY_ROLE_ARN` and `SITE_BUCKET` from the outputs.
+7. In the GitHub repository, under Settings > Secrets and variables > Actions > Variables, set `AWS_DEPLOY_ROLE_ARN` to the value of `DeployRoleArn` (it starts with `arn:aws:iam::`) and `SITE_BUCKET` to the value of `BucketName`.
 8. Under Actions > CI, choose "Run workflow" on `main`. Open https://project-bq.swinburne.dev and sign in as `bq` with the preview password.
 
 The deploy role trusts this repository by name and ID, on `main` only. If the repository is renamed or moved, update `GitHubSubject`.
