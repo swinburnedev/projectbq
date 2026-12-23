@@ -5,7 +5,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Project BQ", template: "%s | Project BQ" },
   description:
-    "One runner's race-by-race attempt to qualify for the Boston Marathon and finish the six original marathon majors.",
+    "Andy Swinburne's race-by-race attempt to qualify for the Boston Marathon and finish the six original marathon majors.",
+  authors: [{ name: "Andy Swinburne", url: "https://www.swinburne.dev/" }],
   // Remove at launch
   robots: { index: false, follow: false },
 };
@@ -27,7 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </p>
             </div>
             <p className="text-[15px]">
-              A personal project. Not connected with or endorsed by the Boston Athletic Association or the
+              A personal project by{" "}
+              <a href="https://www.swinburne.dev/" className="underline">
+                Andy Swinburne
+              </a>
+              . Not connected with or endorsed by the Boston Athletic Association or the
               Boston Marathon.
             </p>
           </div>

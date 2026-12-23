@@ -13,14 +13,14 @@ function headline(gap: number | undefined) {
 
 function position() {
   const { latest, km, next } = progress;
-  if (!latest) return "The runner moves along the Boston course as marathon results close the gap to the standard.";
+  if (!latest) return "Andy moves along the Boston course as marathon results close the gap to the standard.";
   const now =
     km > 0
-      ? `If this journey were the Boston course, the runner would be ${km.toFixed(1)} km in.`
+      ? `If this journey were the Boston course, Andy would be ${km.toFixed(1)} km in.`
       : `The ${latest.name} is the start line.`;
   if (!next || next.km <= km) return now;
   const target = formatHours(parseTime(next.target));
-  return `${now} A ${target} at the ${next.race.name} would move the runner to ${next.km.toFixed(1)} km.`;
+  return `${now} A ${target} at the ${next.race.name} would move Andy to ${next.km.toFixed(1)} km.`;
 }
 
 export function Hero() {
@@ -38,8 +38,8 @@ export function Hero() {
           <div>
             <h1 className="max-w-[12em]">{headline(gap)}</h1>
             <p className="mt-2.5 max-w-[66ch]">
-              Race by race, starting with the Manchester Marathon, towards a qualifying time in whichever year the
-              training gets there.
+              Andy Swinburne is working towards a qualifying time race by race, starting with the Manchester Marathon,
+              in whichever year the training gets there.
             </p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 sm:gap-x-8">

@@ -3,11 +3,11 @@ import { SiteNav } from "@/components/site-nav";
 
 export const metadata: Metadata = {
   title: "How it's built",
-  description: "How Project BQ goes from a running watch to a published page, with Claude writing the code and a developer reviewing it.",
+  description: "How Project BQ goes from a running watch to a published page, with Claude writing the code and Andy Swinburne reviewing it.",
 };
 
 const steps = [
-  ["Run", "A COROS watch records the distance and time."],
+  ["Run", "Andy goes for a run, and a COROS watch records the distance and time."],
   [
     "Collect",
     "Every Sunday evening, Claude reads the week's runs from COROS on a schedule. It keeps the date, type, distance and time, and drops places, start times and heart rate.",
@@ -17,7 +17,7 @@ const steps = [
     "Check",
     "GitHub Actions lints, type-checks, tests and builds the site. The tests cover the content too, so a run with an impossible date or an extra field fails.",
   ],
-  ["Review", "The runner, a web developer by trade, reads the pull request and merges it. Claude never merges its own work."],
+  ["Review", "Andy reads the pull request and merges it. Claude never merges its own work."],
   ["Publish", "GitHub Actions uploads the finished pages to Amazon S3, and CloudFront serves them."],
 ];
 
@@ -60,9 +60,30 @@ export default function HowItsBuilt() {
           <div className="wrap">
             <h1>How it&apos;s built</h1>
             <p className="mt-4 max-w-[62ch] text-xl">
-              Project BQ is a running log and an experiment in working with Claude, Anthropic&apos;s AI model. Claude writes
-              the code, the tests and the weekly summaries. A developer sets the direction and reviews every change.
+              Project BQ is a running log, and an experiment in building and running a site with Claude, Anthropic&apos;s
+              AI model.
             </p>
+            <div className="mt-9 grid gap-x-14 gap-y-7 md:grid-cols-2">
+              <div>
+                <h2 className="text-2xl">Andy runs, decides and reviews</h2>
+                <p className="mt-1.5 max-w-[62ch]">
+                  Andy Swinburne is a contract senior frontend engineer with 15 years&apos; experience, and the one doing
+                  the marathons. Andy chose the goal, the stack, the hosting and what the site shares, and reviews every
+                  change. There is more of Andy&apos;s work at{" "}
+                  <a href="https://www.swinburne.dev/" className="text-primary underline">
+                    swinburne.dev
+                  </a>
+                  .
+                </p>
+              </div>
+              <div>
+                <h2 className="text-2xl">Claude designs, builds and writes</h2>
+                <p className="mt-1.5 max-w-[62ch]">
+                  Claude drew up the design, wrote the code, the tests and the AWS setup, and writes each weekly summary.
+                  All of it arrives as pull requests, the same way a colleague&apos;s work would.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 

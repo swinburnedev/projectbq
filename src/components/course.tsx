@@ -57,7 +57,7 @@ function Scene({ km, flag, width, height, className }: Props & { width: number; 
       viewBox={`0 0 ${width} ${height}`}
       className={cn("-mb-px block w-full font-semibold", className)}
       role="img"
-      aria-label={`Boston Marathon course profile with the runner ${km.toFixed(1)} km in`}
+      aria-label={`Boston Marathon course profile with Andy ${km.toFixed(1)} km in`}
     >
       <circle cx={width * 0.62} cy={height * 0.2} r={small ? 24 : 38} fill="var(--sun)" />
       <path d={hill(width, height, height * 0.5, 18, 7, 1)} fill="var(--hill-far)" />
