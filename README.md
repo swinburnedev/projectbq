@@ -105,4 +105,10 @@ The deploy role trusts this repository by name and ID, on `main` only. If the re
 ## Launch
 
 1. Remove `robots` from `src/app/layout.tsx`, which keeps the site out of search engines.
-2. Turn the password off by running the deploy command again with `PreviewPassword=""`. Later stack updates keep whatever was set last.
+2. Turn the password off. Settings left out of `--parameter-overrides` keep their current value.
+
+   ```bash
+   aws cloudformation deploy --region eu-west-2 --stack-name projectbq \
+     --template-file infra/site.yaml --capabilities CAPABILITY_IAM \
+     --parameter-overrides PreviewPassword=""
+   ```
