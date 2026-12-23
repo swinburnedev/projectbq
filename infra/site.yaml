@@ -9,6 +9,14 @@ Parameters:
     Description: Password for the site before launch (user name "bq"). Set it to an empty string to make the site public.
     AllowedPattern: ^$|^[A-Za-z0-9_-]{12,64}$
     ConstraintDescription: Use 12 to 64 letters, digits, hyphens or underscores, or leave it empty to make the site public.
+  DomainName:
+    Type: String
+    Description: The address of the site. Its DNS needs a CNAME record pointing at the DistributionDomain output.
+    Default: project-bq.swinburne.dev
+  CertificateArn:
+    Type: String
+    Description: ARN of an issued ACM certificate for DomainName. CloudFront only accepts certificates from us-east-1.
+    AllowedPattern: ^arn:aws:acm:us-east-1:[0-9]{12}:certificate/.+$
   GitHubSubject:
     Type: String
     Description: >-
@@ -107,6 +115,12 @@ Resources:
       DistributionConfig:
         Enabled: true
         Comment: Project BQ
+        Aliases:
+          - !Ref DomainName
+        ViewerCertificate:
+          AcmCertificateArn: !Ref CertificateArn
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
         HttpVersion: http2and3
         IPV6Enabled: true
         PriceClass: PriceClass_100
@@ -171,7 +185,10 @@ Resources:
 
 Outputs:
   SiteUrl:
-    Value: !Sub https://${Distribution.DomainName}
+    Value: !Sub https://${DomainName}
+  DistributionDomain:
+    Description: Where the CNAME record for DomainName points
+    Value: !GetAtt Distribution.DomainName
   BucketName:
     Description: Set as the SITE_BUCKET variable in GitHub
     Value: !Ref Bucket

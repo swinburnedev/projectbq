@@ -40,30 +40,65 @@ Only distance, time, pace and results are published. Leave out places, start tim
 
 ## Hosting
 
-The site is a private S3 bucket behind CloudFront, described in `infra/site.yaml`. Every push to `main` that passes the checks is uploaded by the `deploy` job in `.github/workflows/ci.yml`. GitHub signs in to AWS with a short-lived token, so there are no AWS keys to store.
+The site will live at https://project-bq.swinburne.dev. It is a private S3 bucket behind CloudFront, described in `infra/site.yaml`. Every push to `main` that passes the checks is uploaded by the `deploy` job in `.github/workflows/ci.yml`. GitHub signs in to AWS with a short-lived token, so there are no AWS keys to store.
 
 ### First-time setup
 
-1. Create the stack, with AWS credentials that can manage IAM, S3 and CloudFront. Choose a preview password of 12 to 64 letters, digits, hyphens or underscores.
+You need AWS credentials that can manage ACM, IAM, S3 and CloudFront, and access to the `swinburne.dev` DNS records at Gandi. Run the commands in one shell session.
+
+1. Request the certificate. CloudFront only accepts certificates from `us-east-1`; everything else is in `eu-west-2`.
+
+   ```bash
+   CERTIFICATE_ARN=$(aws acm request-certificate --region us-east-1 \
+     --domain-name project-bq.swinburne.dev --validation-method DNS \
+     --query CertificateArn --output text)
+   ```
+
+2. Print the validation record, and add it to `swinburne.dev` at Gandi. If the output is empty, wait a few seconds and run it again.
+
+   ```bash
+   aws acm describe-certificate --region us-east-1 --certificate-arn "$CERTIFICATE_ARN" \
+     --query "Certificate.DomainValidationOptions[0].ResourceRecord"
+   ```
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | CNAME | `Name` from the output, without `.swinburne.dev.` | `Value` from the output, with its final dot |
+
+   Leave this record in place, because AWS uses it to renew the certificate. If `dig CAA swinburne.dev` lists any records, one of them must allow `amazon.com`.
+
+3. Wait for the certificate to be issued. If the command times out, run it again.
+
+   ```bash
+   aws acm wait certificate-validated --region us-east-1 --certificate-arn "$CERTIFICATE_ARN"
+   ```
+
+4. Create the stack. Choose a preview password of 12 to 64 letters, digits, hyphens or underscores; `read` takes it without showing it.
 
    ```bash
    read -rs PREVIEW_PASSWORD
    aws cloudformation deploy --region eu-west-2 --stack-name projectbq \
      --template-file infra/site.yaml --capabilities CAPABILITY_IAM \
-     --parameter-overrides PreviewPassword="$PREVIEW_PASSWORD"
+     --parameter-overrides CertificateArn="$CERTIFICATE_ARN" PreviewPassword="$PREVIEW_PASSWORD"
    ```
 
    If the account already has a GitHub OIDC provider, add `GitHubOidcProviderArn=<its ARN>` to the overrides.
 
-2. Read the outputs.
+5. Read the outputs.
 
    ```bash
    aws cloudformation describe-stacks --region eu-west-2 --stack-name projectbq \
      --query "Stacks[0].Outputs" --output table
    ```
 
-3. In the GitHub repository, under Settings > Secrets and variables > Actions > Variables, set `AWS_DEPLOY_ROLE_ARN` and `SITE_BUCKET` from the outputs.
-4. Under Actions > CI, choose "Run workflow" on `main`. Open `SiteUrl` and sign in as `bq` with the preview password.
+6. Add a second record at Gandi, which points the address at the site.
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | CNAME | `project-bq` | `DistributionDomain` from the outputs, with a final dot |
+
+7. In the GitHub repository, under Settings > Secrets and variables > Actions > Variables, set `AWS_DEPLOY_ROLE_ARN` and `SITE_BUCKET` from the outputs.
+8. Under Actions > CI, choose "Run workflow" on `main`. Open https://project-bq.swinburne.dev and sign in as `bq` with the preview password.
 
 The deploy role trusts this repository by name and ID, on `main` only. If the repository is renamed or moved, update `GitHubSubject`.
 
