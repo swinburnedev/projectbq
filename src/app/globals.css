@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+
+:root {
+  color-scheme: light dark;
+
+  --background: light-dark(#fff, #071630);
+  --foreground: light-dark(#0b1f3a, #eaf2ff);
+  --muted-foreground: light-dark(#4a5d78, #a9bddb);
+  --border: light-dark(#d5deea, #23395f);
+  --accent: light-dark(#e4f0fb, #0d2247);
+  --primary: light-dark(#0a4da3, #6aa8f5);
+  --primary-foreground: light-dark(#fff, #071630);
+  --highlight: #ffc72c;
+  --highlight-foreground: #0b1f3a;
+  --ring: #ffc72c;
+
+  /* Course illustration */
+  --sky-top: light-dark(#8ecbee, #050f24);
+  --sky-bottom: light-dark(#e2f3fb, #1b4279);
+  --sun: light-dark(#fff6cf, #f3f0dc);
+  --hill-far: light-dark(#a5d0e8, #1a3b6b);
+  --hill-near: light-dark(#5f9fcc, #15447f);
+  --ground: light-dark(#0a4da3, #0b3a80);
+  --ground-deep: light-dark(#083c80, #072a60);
+  --tower: light-dark(#3c7db4, #2f66a8);
+  --tower-lit: light-dark(#79b1d8, #4a86ca);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-ring: var(--ring);
+  --color-sky-top: var(--sky-top);
+  --color-sky-bottom: var(--sky-bottom);
+  --color-ground: var(--ground);
+  --color-ground-deep: var(--ground-deep);
+  --font-sans: "Barlow", "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  * {
+    @apply min-w-0 border-border;
+  }
+
+  html {
+    scroll-padding-top: 1rem;
+  }
+
+  body {
+    @apply bg-background font-sans text-[17px] leading-[1.55] text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display leading-[1.05] font-bold text-balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 3.25rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 2.625rem);
+  }
+
+  h3 {
+    @apply text-2xl;
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  max-width: 1240px;
+  padding-inline: max(1rem, 4vw);
+}
+
+@utility band {
+  padding-block: clamp(2.25rem, 5vw, 4.25rem);
+}
