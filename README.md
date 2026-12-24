@@ -106,7 +106,7 @@ The deploy role trusts this repository by name and ID, on `main` only. If the re
 
 Google Analytics loads only after a visitor accepts the cookie question, and each visitor can change their mind at `/privacy`. The code is in `src/components/analytics.tsx`.
 
-Set the GitHub Actions variable `GA_MEASUREMENT_ID` to the property's measurement ID (`G-…`) to turn it on. Without it, there is no analytics and no question. To try it locally, run `NEXT_PUBLIC_GA_ID=G-TEST npm run dev`.
+The property's measurement ID is `NEXT_PUBLIC_GA_ID` in `.github/workflows/ci.yml`. It is public, not a secret. Local builds don't set it, so they have no analytics and no question. To try it locally, run `NEXT_PUBLIC_GA_ID=G-TEST npm run dev`.
 
 The privacy page says that Google signals are off and that event data is kept for two months, so keep the property set that way.
 
