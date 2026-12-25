@@ -8,8 +8,6 @@ export const metadata: Metadata = {
   description:
     "Andy Swinburne's race-by-race attempt to qualify for the Boston Marathon and finish the six original marathon majors.",
   authors: [{ name: "Andy Swinburne", url: "https://www.swinburne.dev/" }],
-  // Remove at launch
-  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

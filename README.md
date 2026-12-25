@@ -115,13 +115,12 @@ The property's measurement ID is `NEXT_PUBLIC_GA_ID` in `.github/workflows/ci.ym
 
 The privacy page says that Google signals are off and that event data is kept for two months, so keep the property set that way.
 
-## Launch
+## Preview password
 
-1. Remove `robots` from `src/app/layout.tsx`, which keeps the site out of search engines.
-2. Turn the password off. Settings left out of `--parameter-overrides` keep their current value.
+The site is public when `PreviewPassword` is empty. This command turns the password off. To turn it on again, set 12 to 64 letters, digits, hyphens or underscores instead; the user name is `bq`. Settings left out of `--parameter-overrides` keep their current value.
 
-   ```bash
-   aws cloudformation deploy --region eu-west-2 --stack-name projectbq \
-     --template-file infra/site.yaml --capabilities CAPABILITY_IAM \
-     --parameter-overrides PreviewPassword=""
-   ```
+```bash
+aws cloudformation deploy --region eu-west-2 --stack-name projectbq \
+  --template-file infra/site.yaml --capabilities CAPABILITY_IAM \
+  --parameter-overrides PreviewPassword=""
+```
