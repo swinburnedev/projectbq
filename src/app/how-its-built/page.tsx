@@ -80,7 +80,12 @@ export default function HowItsBuilt() {
                 <h2 className="text-2xl">Claude designs, builds and writes</h2>
                 <p className="mt-1.5 max-w-[62ch]">
                   Claude drew up the design, wrote the code, the tests and the AWS setup, and writes each weekly summary.
-                  All of it arrives as pull requests, the same way a colleague&apos;s work would.
+                  All of it arrives as pull requests, the same way a colleague&apos;s work would. You can read them, and
+                  the code, on{" "}
+                  <a href="https://github.com/swinburnedev/projectbq" className="text-primary underline">
+                    GitHub
+                  </a>
+                  .
                 </p>
               </div>
             </div>

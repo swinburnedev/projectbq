@@ -6,6 +6,7 @@ export const races: Race[] = [
   { name: "London Marathon", date: "2013-04-21", km: 42.2, major: "London", result: "3:41:23" },
   { name: "Berlin Marathon", date: "2014-09-28", km: 42.2, major: "Berlin", result: "3:32:04" },
   { name: "Chicago Marathon", date: "2019-10-13", km: 42.2, major: "Chicago", result: "3:38:11" },
+  { name: "Worcester Marathon", date: "2024-05-19", km: 42.2, result: "3:48:07" },
   { name: "Leicestershire Half", date: "2026-02-22", km: 21.1, result: "1:31:50" },
   { name: "Paris Marathon", date: "2026-04-12", km: 42.2, result: "3:34:29" },
   { name: "5 km time trial", date: "2026-05-21", km: 5, result: "19:44" },
