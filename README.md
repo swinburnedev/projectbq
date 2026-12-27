@@ -33,7 +33,7 @@ Only distance, time, pace and results are published. Leave out places, start tim
 ### Weekly update
 
 1. Add the week's runs to the top of `runs.ts`.
-2. Add `weeks/<Monday>.mdx`.
+2. Add `weeks/<Monday>.mdx`. When the plan changes, `<PlanChanges />` shows planned against now, as in `weeks/2026-12-21.mdx`.
 3. Add a `result` to any race that was run.
 
 `npm test` checks the dates, times, order and fields.

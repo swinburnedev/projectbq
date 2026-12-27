@@ -2,6 +2,8 @@ import type { Run } from "./types";
 
 /** Newest first. */
 export const runs: Run[] = [
+  { date: "2026-12-26", type: "Easy", km: 6.5, time: "40:46", name: "Easy run" },
+  { date: "2026-12-24", type: "Easy", km: 6.25, time: "41:00", name: "Easy run with strides" },
   { date: "2026-12-22", type: "Easy", km: 6, time: "38:26", name: "Easy run" },
   { date: "2026-12-17", type: "Easy", km: 7.47, time: "46:35", name: "Easy run with strides" },
   { date: "2026-12-15", type: "Easy", km: 7, time: "41:33", name: "Easy run" },
