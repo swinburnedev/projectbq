@@ -23,4 +23,17 @@ export const races: Race[] = [
     target: "3:30:00",
     aim: "Goal 3:30, with 3:25 as the stretch",
   },
+  {
+    name: "5 Valleys Ultra",
+    date: "2027-09-25",
+    km: 58.1,
+    aim: "A point-to-point trail ultra with about 2,300 m of climbing",
+  },
+  {
+    name: "Valencia Marathon",
+    date: "2027-12-05",
+    km: 42.2,
+    ballot: true,
+    aim: "Only if the ballot comes through",
+  },
 ];

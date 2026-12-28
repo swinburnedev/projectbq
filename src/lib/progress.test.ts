@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Run } from "@/content/types";
-import { bestTimes, gapClosed, weekTotals } from "./progress";
+import { bestTimes, gapClosed, isMarathon, weekTotals } from "./progress";
 
 describe("gapClosed", () => {
   it("runs from the starting marathon to the standard", () => {
@@ -13,6 +13,11 @@ describe("gapClosed", () => {
     expect(gapClosed(13000, 14000, 12000)).toBe(0);
     expect(gapClosed(13000, 11000, 12000)).toBe(1);
   });
+});
+
+it("counts a marathon but not a half or an ultra", () => {
+  const counts = (km: number) => isMarathon({ name: "A", date: "2020-01-01", km });
+  expect([21.1, 42.2, 58.1].map(counts)).toEqual([false, true, false]);
 });
 
 it("keeps the fastest result at each distance", () => {

@@ -22,7 +22,7 @@ Everything on the site comes from `src/content`:
 | File | Holds |
 | --- | --- |
 | `runs.ts` | The training log, newest first |
-| `races.ts` | Past results and coming races. A race without a `result` is still to come |
+| `races.ts` | Past results and coming races. A race without a `result` is still to come. `ballot: true` marks one without a confirmed place |
 | `goal.ts` | The qualifying standard, safety margin, starting marathon and past cut-offs |
 | `weeks/<Monday>.mdx` | A written summary for that week. The latest one leads the home page |
 

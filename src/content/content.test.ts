@@ -1,6 +1,7 @@
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { type Day, parseTime, toDate, weekOf } from "@/lib/format";
+import { isMarathon } from "@/lib/progress";
 import { goal } from "./goal";
 import { races } from "./races";
 import { runs } from "./runs";
@@ -32,7 +33,7 @@ it.each(races)("$date $name has valid dates and times", (race) => {
 });
 
 it("measures progress from a finished marathon", () => {
-  expect(races.some((r) => r.date === goal.startsFrom && r.result && r.km > 42)).toBe(true);
+  expect(races.some((r) => r.date === goal.startsFrom && r.result && isMarathon(r))).toBe(true);
 });
 
 it("names weekly summaries after a Monday", () => {
