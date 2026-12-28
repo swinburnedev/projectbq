@@ -26,7 +26,11 @@ function UpcomingRaces() {
               <p className={small}>{formatKm(race.km)} km</p>
             </div>
             <div className="max-sm:col-start-2">
-              <Countdown date={race.date} highlight={i === 0} />
+              {race.ballot ? (
+                <span className={small}>Ballot pending</span>
+              ) : (
+                <Countdown date={race.date} highlight={i === 0} />
+              )}
             </div>
           </li>
         ))}

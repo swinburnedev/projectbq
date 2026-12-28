@@ -11,7 +11,8 @@ export const safeTime = standard - parseTime(goal.margin);
 
 const byDate = (a: { date: Day }, b: { date: Day }) => a.date.localeCompare(b.date);
 
-export const isMarathon = (race: Race) => race.km > 42;
+/** Ultras are left out, because their times say nothing about the marathon standard. */
+export const isMarathon = (race: Race) => race.km > 42 && race.km < 43;
 export const shortName = (race: Race) => race.name.replace(/( City)? Marathon$/, "");
 
 export const finished = races.filter((r): r is FinishedRace => Boolean(r.result)).sort(byDate);

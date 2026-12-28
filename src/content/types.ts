@@ -22,6 +22,8 @@ export type Race = {
   /** Finish time. A race without one is still to come. */
   result?: string;
   target?: string;
+  /** Waiting on a ballot, so there is no confirmed place yet. */
+  ballot?: boolean;
   aim?: string;
 };
 
