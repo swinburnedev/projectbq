@@ -1,7 +1,7 @@
 import { Course } from "@/components/course";
 import { SiteNav } from "@/components/site-nav";
 import { Stat } from "@/components/stat";
-import { formatHours, formatMonth, formatTime, parseTime } from "@/lib/format";
+import { formatDay, formatHours, formatMonth, formatTime, parseTime } from "@/lib/format";
 import { progress, safeTime, shortName, standard } from "@/lib/progress";
 
 function headline(gap: number | undefined) {
@@ -12,15 +12,16 @@ function headline(gap: number | undefined) {
 }
 
 function position() {
-  const { latest, km, next } = progress;
-  if (!latest) return "Andy moves along the Boston course as marathon results close the gap to the standard.";
+  const { start, km, next } = progress;
+  if (!start) return "Andy moves along the Boston course as marathon results close the gap to the standard.";
   const now =
     km > 0
       ? `If this journey were the Boston course, Andy would be ${km.toFixed(1)} km in.`
-      : `The ${latest.name} is the start line.`;
+      : `Project BQ began at the ${start.date.slice(0, 4)} ${start.name}, which Andy ran in ${start.result}.`;
   if (!next || next.km <= km) return now;
   const target = formatHours(parseTime(next.target));
-  return `${now} A ${target} at the ${next.race.name} would move Andy to ${next.km.toFixed(1)} km.`;
+  const month = formatDay(next.race.date, { month: "long" });
+  return `${now} Running ${target} at ${shortName(next.race)} in ${month} would take Andy to ${next.km.toFixed(1)} km on the road to Boston.`;
 }
 
 export function Hero() {
