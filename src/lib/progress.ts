@@ -31,6 +31,8 @@ const latest = counted.at(-1);
 const next = upcoming.find((r) => isMarathon(r) && r.target);
 
 export const progress = {
+  /** The marathon the journey is measured from. */
+  start: first,
   latest,
   /** Seconds still to find. Zero or less means the standard has been met. */
   gap: latest ? parseTime(latest.result) - standard : undefined,
