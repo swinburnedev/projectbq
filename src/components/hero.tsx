@@ -1,7 +1,7 @@
 import { Course } from "@/components/course";
 import { SiteNav } from "@/components/site-nav";
 import { Stat } from "@/components/stat";
-import { formatHours, formatMonth, formatTime, parseTime } from "@/lib/format";
+import { formatDay, formatHours, formatMonth, formatTime, parseTime } from "@/lib/format";
 import { progress, safeTime, shortName, standard } from "@/lib/progress";
 
 function headline(gap: number | undefined) {
@@ -20,8 +20,8 @@ function position() {
       : `Project BQ began at the ${start.date.slice(0, 4)} ${start.name}, which Andy ran in ${start.result}.`;
   if (!next || next.km <= km) return now;
   const target = formatHours(parseTime(next.target));
-  const when = formatMonth(next.race.date);
-  return `${now} Running ${target} at the ${next.race.name} in ${when} would move Andy ${next.km.toFixed(1)} km along the Boston course.`;
+  const month = formatDay(next.race.date, { month: "long" });
+  return `${now} Running ${target} at ${shortName(next.race)} in ${month} would take Andy to ${next.km.toFixed(1)} km on the road to Boston.`;
 }
 
 export function Hero() {
