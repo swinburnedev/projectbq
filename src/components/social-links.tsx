@@ -25,7 +25,7 @@ export function SocialLinks() {
           <a
             href={href}
             target="_blank"
-            rel="nofollow noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center gap-2.5 underline-offset-4 hover:underline"
           >
             <svg viewBox="0 0 24 24" className="size-6 shrink-0 fill-current" aria-hidden="true">
