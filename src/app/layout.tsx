@@ -20,7 +20,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div>
               <h2>Follow along</h2>
               <p className="mt-2.5">
-                A new summary goes up each week, with runs taken from a COROS watch.{" "}
+                A new summary goes up each week, with runs taken from a COROS watch. Project BQ is also on Instagram as{" "}
+                <a href="https://www.instagram.com/project.bq/" className="underline">
+                  @project.bq
+                </a>
+                .
+              </p>
+              <p className="mt-2.5">
                 <Link href="/" className="underline">
                   Back to the start
                 </Link>
