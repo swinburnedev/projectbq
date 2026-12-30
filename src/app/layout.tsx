@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Analytics } from "@/components/analytics";
+import { SocialLinks } from "@/components/social-links";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,13 +21,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div>
               <h2>Follow along</h2>
               <p className="mt-2.5">
-                A new summary goes up each week, with runs taken from a COROS watch. Project BQ is also on Instagram as{" "}
-                <a href="https://www.instagram.com/project.bq/" className="underline">
-                  @project.bq
-                </a>
-                .
+                A new summary goes up each week, with runs taken from a COROS watch.
               </p>
-              <p className="mt-2.5">
+              <SocialLinks />
+              <p className="mt-1.5">
                 <Link href="/" className="underline">
                   Back to the start
                 </Link>
